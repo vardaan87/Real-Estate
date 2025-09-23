@@ -98,6 +98,7 @@ Run The Project
 2. cd client
 npm install
 3. npm run dev
+```
 
 📚 Future Improvements
 

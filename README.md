@@ -90,10 +90,9 @@ REAL-ESTATE-MAIN/
 
 ### 1. Clone the Repository
 
-#bash
+```bash
 git clone https://github.com/vardaan87/Real-Estate.git
-cd trendy-homes
-
+cd Real-Estate
 Run The Project 
 1. npm install
 2. cd client

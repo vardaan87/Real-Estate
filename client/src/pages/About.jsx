@@ -33,7 +33,7 @@ export default function About() {
         <div className="flex flex-col">
           <img
             className="h-[120px] w-[200px]"
-            src="../../sign.jpg"
+            src="../../signature.png"
             alt="Harsh Raj Sign"
           />
           <p className=" text-slate-800  text-xl  ">Mukul Kumar</p>

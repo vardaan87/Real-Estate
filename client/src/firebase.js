@@ -6,11 +6,11 @@ import { initializeApp } from "firebase/app";
 // Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: "hrs-estate.firebaseapp.com",
-  projectId: "hrs-estate",
-  storageBucket: "hrs-estate.appspot.com",
-  messagingSenderId: "501550565061",
-  appId: "1:501550565061:web:ed2ec814087156d92b52ac"
+  authDomain: "real-estate-9a146.firebaseapp.com",
+  projectId: "real-estate-9a146",
+  storageBucket: "real-estate-9a146.firebasestorage.app",
+  messagingSenderId: "426382037715",
+  appId: "1:426382037715:web:73759f2d44a8114eb17a26",
 };
 
 // Initialize Firebase

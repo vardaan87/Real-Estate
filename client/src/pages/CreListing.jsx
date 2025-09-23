@@ -20,9 +20,9 @@ export default function CreateListing() {
     name: "",
     description: "",
     address: "",
-    city:"",
-    locality:"",
-    state:"",
+    city: "",
+    locality: "",
+    state: "",
     type: "rent",
     bedrooms: 1,
     bathrooms: 1,
@@ -31,7 +31,7 @@ export default function CreateListing() {
     offer: false,
     parking: false,
     furnished: false,
-    phone:"",
+    phone: "",
   });
 
   const [imageUploadError, setImageUploadError] = useState(false);
@@ -163,302 +163,297 @@ export default function CreateListing() {
     }
   };
   return (
-    
-    <div class="flex items-center justify-center min-h-screen">
-    <div
-      class="relative flex flex-col m-2 sm:m-4  sm:pr-20 sm:pl-20 space-y-8 bg-white shadow-2xl rounded-2xl md:flex-row md:space-y-0"
-    >
-     <main className="p-3 max-w-4xl mx-auto">
+    <div className="flex items-center justify-center min-h-screen">
+      <div className="relative flex flex-col m-2 sm:m-4  sm:pr-20 sm:pl-20 space-y-8 bg-white shadow-2xl rounded-2xl md:flex-row md:space-y-0">
+        <main className="p-3 max-w-4xl mx-auto">
+          <h1 className="text-4xl font-bold text-center my-7 text-gray-800">
+            <span className="text-red-500">Create</span> Listing
+          </h1>
 
-     <h1 className="text-4xl font-bold text-center my-7 text-gray-800">
-  <span className="text-red-500">Create</span> Listing
-</h1>
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col sm:flex-row gap-20 "
+          >
+            <div className="flex flex-col gap-2 flex-1">
+              <input
+                type="text"
+                placeholder="Flat type or name"
+                className="border capitalize p-3 rounded-lg"
+                id="name"
+                maxLength="62"
+                minLength="3"
+                required
+                onChange={handleChange}
+                value={formData.name}
+              />
 
-      <form
-        onSubmit={handleSubmit}
-        className="flex flex-col sm:flex-row gap-20 "
-      >
-        <div className="flex flex-col gap-2 flex-1">
-          <input
-            type="text"
-            placeholder="Flat type or name"
-            className="border capitalize p-3 rounded-lg"
-            id="name"
-            maxLength="62"
-            minLength="3"
-            required
-            onChange={handleChange}
-            value={formData.name}
-          />
-          
-          <textarea
-            type="text"
-            placeholder="Description"
-            className="border  p-3 rounded-lg"
-            id="description"
-            required
-            onChange={handleChange}
-            value={formData.description}
-          />
-           <input
-            type="text"
-            placeholder="City"
-            className="border capitalize p-3 rounded-lg"
-            id="city"
-            required
-            onChange={handleChange}
-            value={formData.city}
-          />
-           <input
-            type="text"
-            placeholder="Locality"
-            className="border capitalize p-3 rounded-lg"
-            id="locality"
-            required
-            onChange={handleChange}
-            value={formData.locality}
-          />
-           <input
-            type="text"
-            placeholder="State"
-            className="border capitalize p-3 rounded-lg"
-            id="state"
-            required
-            onChange={handleChange}
-            value={formData.state}
-          />
-          <textarea
-            type="text"
-            placeholder="Complete address"
-            className="border capitalize p-3 rounded-lg"
-            id="address"
-            required
-            onChange={handleChange}
-            value={formData.address}
-          />
-          <hr className="mt-4 mb-2" />
-          <div className="flex gap-6 flex-wrap">
-            <div className="flex gap-2">
-              <input
-                type="checkbox"
-                id="sale"
-                className="w-5"
-                onChange={handleChange}
-                checked={formData.type === "sale"}
-              />
-              <span>Sell</span>
-            </div>
-            <div className="flex gap-2">
-              <input
-                type="checkbox"
-                id="rent"
-                className="w-5"
-                onChange={handleChange}
-                checked={formData.type === "rent"}
-              />
-              <span>Rent</span>
-            </div>
-            <div className="flex gap-2">
-              <input
-                type="checkbox"
-                id="parking"
-                className="w-5"
-                onChange={handleChange}
-                checked={formData.parking}
-              />
-              <span>Parking spot</span>
-            </div>
-            <div className="flex gap-2">
-              <input
-                type="checkbox"
-                id="furnished"
-                className="w-5"
-                onChange={handleChange}
-                checked={formData.furnished}
-              />
-              <span>Furnished</span>
-            </div>
-            <div className="flex gap-2">
-              <input
-                type="checkbox"
-                id="offer"
-                className="w-5"
-                onChange={handleChange}
-                checked={formData.offer}
-              />
-              <span>Offer</span>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <div className="flex items-center gap-2">
-              <input
-                type="number"
-                id="bedrooms"
-                min="1"
-                max="10"
+              <textarea
+                type="text"
+                placeholder="Description"
+                className="border  p-3 rounded-lg"
+                id="description"
                 required
-                className="p-3 border border-gray-300 rounded-lg"
                 onChange={handleChange}
-                value={formData.bedrooms}
+                value={formData.description}
               />
-              <p>Bedroom</p>
-            </div>
-            <div className="flex items-center gap-2">
               <input
-                type="number"
-                id="bathrooms"
-                min="1"
-                max="10"
+                type="text"
+                placeholder="City"
+                className="border capitalize p-3 rounded-lg"
+                id="city"
                 required
-                className="p-3 border border-gray-300 rounded-lg"
                 onChange={handleChange}
-                value={formData.bathrooms}
+                value={formData.city}
               />
-              <p>Bathroom</p>
-            </div>
-            <div className="flex items-center gap-2">
               <input
-                type="number"
-                id="regularPrice"
-                min="500"
-                max="10000000000"
+                type="text"
+                placeholder="Locality"
+                className="border capitalize p-3 rounded-lg"
+                id="locality"
                 required
-                className="p-3 border border-gray-300 rounded-lg"
                 onChange={handleChange}
-                value={formData.regularPrice}
+                value={formData.locality}
               />
-              <div className="flex flex-col items-center">
-                <p>Regular price</p>
-                {formData.type === "rent" && (
-                  <span className="text-xs">
-                    ( <b>₹</b> / month)
-                  </span>
+              <input
+                type="text"
+                placeholder="State"
+                className="border capitalize p-3 rounded-lg"
+                id="state"
+                required
+                onChange={handleChange}
+                value={formData.state}
+              />
+              <textarea
+                type="text"
+                placeholder="Complete address"
+                className="border capitalize p-3 rounded-lg"
+                id="address"
+                required
+                onChange={handleChange}
+                value={formData.address}
+              />
+              <hr className="mt-4 mb-2" />
+              <div className="flex gap-6 flex-wrap">
+                <div className="flex gap-2">
+                  <input
+                    type="checkbox"
+                    id="sale"
+                    className="w-5"
+                    onChange={handleChange}
+                    checked={formData.type === "sale"}
+                  />
+                  <span>Sell</span>
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    type="checkbox"
+                    id="rent"
+                    className="w-5"
+                    onChange={handleChange}
+                    checked={formData.type === "rent"}
+                  />
+                  <span>Rent</span>
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    type="checkbox"
+                    id="parking"
+                    className="w-5"
+                    onChange={handleChange}
+                    checked={formData.parking}
+                  />
+                  <span>Parking spot</span>
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    type="checkbox"
+                    id="furnished"
+                    className="w-5"
+                    onChange={handleChange}
+                    checked={formData.furnished}
+                  />
+                  <span>Furnished</span>
+                </div>
+                <div className="flex gap-2">
+                  <input
+                    type="checkbox"
+                    id="offer"
+                    className="w-5"
+                    onChange={handleChange}
+                    checked={formData.offer}
+                  />
+                  <span>Offer</span>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    id="bedrooms"
+                    min="1"
+                    max="10"
+                    required
+                    className="p-3 border border-gray-300 rounded-lg"
+                    onChange={handleChange}
+                    value={formData.bedrooms}
+                  />
+                  <p>Bedroom</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    id="bathrooms"
+                    min="1"
+                    max="10"
+                    required
+                    className="p-3 border border-gray-300 rounded-lg"
+                    onChange={handleChange}
+                    value={formData.bathrooms}
+                  />
+                  <p>Bathroom</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <input
+                    type="number"
+                    id="regularPrice"
+                    min="500"
+                    max="10000000000"
+                    required
+                    className="p-3 border border-gray-300 rounded-lg"
+                    onChange={handleChange}
+                    value={formData.regularPrice}
+                  />
+                  <div className="flex flex-col items-center">
+                    <p>Regular price</p>
+                    {formData.type === "rent" && (
+                      <span className="text-xs">
+                        ( <b>₹</b> / month)
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {formData.offer && (
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      id="discountPrice"
+                      min="0"
+                      max="10000000"
+                      required
+                      className="p-3 border border-gray-300 rounded-lg"
+                      onChange={handleChange}
+                      value={formData.discountPrice}
+                    />
+                    <div className="flex flex-col items-center">
+                      <p>Discounted price</p>
+
+                      {formData.type === "rent" && (
+                        <span className="text-xs">
+                          ( <b>₹</b>/ month)
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 )}
               </div>
+              <hr className="mt-4 mb-2" />
             </div>
-            {formData.offer && (
-              <div className="flex items-center gap-2">
+            <div className="flex flex-col flex-1 gap-4">
+              <p className="font-semibold mx-2 text-gray-800">Note:</p>
+              <marquee behavior="scroll" direction="up" scrollamount="3">
+                <div className="font-semibold ">
+                  <div className="font-normal text-gray-600 ml-2">
+                    <div className="font-semibold">
+                      I.{" "}
+                      <span className="font-normal">
+                        The first image will be the cover image.
+                      </span>
+                    </div>
+                    <div className="font-semibold">
+                      II.{" "}
+                      <span className="font-normal">
+                        You can upload a maximum of 6 pictures.
+                      </span>
+                    </div>
+                    <div className="font-semibold">
+                      III.{" "}
+                      <span className="font-normal">
+                        Each picture should have a maximum size of 2MB.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </marquee>
+
+              <div className="flex gap-4">
                 <input
-                  type="number"
-                  id="discountPrice"
-                  min="0"
-                  max="10000000"
-                  required
-                  className="p-3 border border-gray-300 rounded-lg"
-                  onChange={handleChange}
-                  value={formData.discountPrice}
-                />
-                <div className="flex flex-col items-center">
-                  <p>Discounted price</p>
-
-                  {formData.type === "rent" && (
-                    <span className="text-xs">
-                      ( <b>₹</b>/ month)
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-          <hr className="mt-4 mb-2" />
-        </div>
-        <div className="flex flex-col flex-1 gap-4">
-          <p className="font-semibold mx-2 text-gray-800">Note:</p>
-          <marquee behavior="scroll" direction="up" scrollamount="3">
-            <div className="font-semibold ">
-              <div className="font-normal text-gray-600 ml-2">
-                <div className="font-semibold">
-                  I.{" "}
-                  <span className="font-normal">
-                    The first image will be the cover image.
-                  </span>
-                </div>
-                <div className="font-semibold">
-                  II.{" "}
-                  <span className="font-normal">
-                    You can upload a maximum of 6 pictures.
-                  </span>
-                </div>
-                <div className="font-semibold">
-                  III.{" "}
-                  <span className="font-normal">
-                    Each picture should have a maximum size of 2MB.
-                  </span>
-                </div>
-              </div>
-            </div>
-          </marquee>
-
-          <div className="flex gap-4">
-            <input
-              onChange={(e) => setFiles(e.target.files)}
-              className="p-3 border border-gray-300 rounded w-full"
-              type="file"
-              id="images"
-              accept="image/*"
-              multiple
-            />
-            <button
-              type="button"
-              disabled={uploading}
-              onClick={handleImageSubmit}
-              className="p-3 text-green-700 border border-green-700 rounded  hover:shadow-lg disabled:opacity-80"
-            >
-              {uploading ? "Uploading..." : "Upload"}
-            </button>
-          </div>
-
-          <p className="text-sm self-center">
-            {imageUploadError ? (
-              imageUploadError == "Image successfully uploaded!" ? (
-                <span className="text-green-700">{imageUploadError}</span>
-              ) : (
-                <span className="text-red-700">{imageUploadError}</span>
-              )
-            ) : filePerc > 0 && filePerc < 100 ? (
-              <span className="text-slate-700">{`Uploading images:${filePerc}%`}</span>
-            ) : filePerc === 100 ? (
-              <span className="text-purple-700 text-sm">wait..</span>
-            ) : (
-              ""
-            )}
-          </p>
-
-          {/* <p className='text-red-700 text-sm'>
-            {imageUploadError && imageUploadError}
-          </p> */}
-          {formData.imageUrls.length > 0 &&
-            formData.imageUrls.map((url, index) => (
-              <div
-                key={url}
-                className="flex justify-between p-3 border items-center"
-              >
-                <img
-                  src={url}
-                  alt="listing image"
-                  className="w-20 h-20 object-contain rounded-lg"
+                  onChange={(e) => setFiles(e.target.files)}
+                  className="p-3 border border-gray-300 rounded w-full"
+                  type="file"
+                  id="images"
+                  accept="image/*"
+                  multiple
                 />
                 <button
                   type="button"
-                  onClick={() => handleRemoveImage(index)}
-                  className="p-3 text-red-700 rounded-lg  hover:opacity-75"
+                  disabled={uploading}
+                  onClick={handleImageSubmit}
+                  className="p-3 text-green-700 border border-green-700 rounded  hover:shadow-lg disabled:opacity-80"
                 >
-                  Delete
+                  {uploading ? "Uploading..." : "Upload"}
                 </button>
               </div>
-            ))}
-          <button
-            disabled={loading || uploading}
-            className="p-3 bg-slate-700 text-white rounded-lg  hover:opacity-95 disabled:opacity-80"
-          >
-            {loading ? "Creating..." : "Create listing"}
-          </button>
-          {error && <p className="text-red-700 text-sm">{error}</p>}
-        </div>
-      </form>
-    </main>
-  </div>
-  </div>
-    
+
+              <p className="text-sm self-center">
+                {imageUploadError ? (
+                  imageUploadError == "Image successfully uploaded!" ? (
+                    <span className="text-green-700">{imageUploadError}</span>
+                  ) : (
+                    <span className="text-red-700">{imageUploadError}</span>
+                  )
+                ) : filePerc > 0 && filePerc < 100 ? (
+                  <span className="text-slate-700">{`Uploading images:${filePerc}%`}</span>
+                ) : filePerc === 100 ? (
+                  <span className="text-purple-700 text-sm">wait..</span>
+                ) : (
+                  ""
+                )}
+              </p>
+
+              {/* <p className='text-red-700 text-sm'>
+            {imageUploadError && imageUploadError}
+          </p> */}
+              {formData.imageUrls.length > 0 &&
+                formData.imageUrls.map((url, index) => (
+                  <div
+                    key={url}
+                    className="flex justify-between p-3 border items-center"
+                  >
+                    <img
+                      src={url}
+                      alt="listing image"
+                      className="w-20 h-20 object-contain rounded-lg"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveImage(index)}
+                      className="p-3 text-red-700 rounded-lg  hover:opacity-75"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                ))}
+              <button
+                disabled={loading || uploading}
+                className="p-3 bg-slate-700 text-white rounded-lg  hover:opacity-95 disabled:opacity-80"
+              >
+                {loading ? "Creating..." : "Create listing"}
+              </button>
+              {error && <p className="text-red-700 text-sm">{error}</p>}
+            </div>
+          </form>
+        </main>
+      </div>
+    </div>
   );
 }
